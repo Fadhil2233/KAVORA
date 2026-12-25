@@ -1,41 +1,42 @@
+<script src="800.js"></script>
 <?php
-$SEARCH = '';
-$KODE = '';
-$NAMA = '';
-$HARGA = '';
-$STOK = '';
-$DESKRIPSI = '';
-$KATEGORI = '';
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $SEARCH = trim($_POST['search800'] ?? '');
-    $KODE = htmlspecialchars($_POST['kode800'] ?? '');
-    $NAMA = htmlspecialchars(trim($_POST['nama800'] ?? ''));
-    $HARGA = htmlspecialchars($_POST['harga800'] ?? '');
-    $STOK = htmlspecialchars($_POST['stok800'] ?? '');
-    $DESKRIPSI = $_POST['deskripsi800'] ?? '';
-    $KATEGORI = htmlspecialchars($_POST['kategori800'] ?? '');
-}
+// $SEARCH = '';
+// $KODE = '';
+// $NAMA = '';
+// $HARGA = '';
+// $STOK = '';
+// $DESKRIPSI = '';
+// $KATEGORI = '';
+// if ($_SERVER["REQUEST_METHOD"] == "POST") {
+//     $SEARCH = trim($_POST['search800'] ?? '');
+//     $KODE = htmlspecialchars($_POST['kode800'] ?? '');
+//     $NAMA = htmlspecialchars(trim($_POST['nama800'] ?? ''));
+//     $HARGA = htmlspecialchars($_POST['harga800'] ?? '');
+//     $STOK = htmlspecialchars($_POST['stok800'] ?? '');
+//     $DESKRIPSI = $_POST['deskripsi800'] ?? '';
+//     $KATEGORI = htmlspecialchars($_POST['kategori800'] ?? '');
+// }
 ?>
 <div class="landing-full-kelompok7 produk" id="produk">
     <!-- bagian nizhar -->
     <div class="container-sm color-2 font-1">
         <h1 class="text-1">PRODUK KAMI</h1>
-        <h1 class="text-1">PRODUK KAMI</h1>
-        <div class="foto-uts-800 bg-primary">
+        <!-- <h1 class="text-1">PRODUK KAMI</h1> -->
+        <!-- <div class="foto-uts-800 bg-primary">
             <img src="gambar/Kavora1 4per3.png" alt="robusta" height="150px" width="150px" class="foto-uts-800">
-        </div>
-        <form action="kelompok7.php?page=produk" method="POST">
+        </div> -->
+        <form action="kelompok7.php?page=produk" method="POST" id="form800">
             <div class="produk-form-kelompok7">
                 <div class="">
                     <div class="flex">
-                        <input type="text" name="search800" placeholder="Telusuri produk lainnya" value="<?= $SEARCH ?>">
-                        <input type="text" name="kode800" placeholder="Kode Produk" value="<?= $KODE ?>">
+                        <input type="text" name="search800" id="search800" placeholder="Telusuri produk lainnya" value="<?= /*$SEARCH*/'' ?>">
+                        <input type="text" name="kode800" id="kode800" placeholder="Kode Produk" value="<?= /* $KODE */ '' ?>">
                     </div>
                     <div class="flex">
-                        <input type="text" name="nama800" placeholder="Nama Produk" value="<?= $NAMA ?>">
-                        <input type="text" name="harga800" placeholder="Harga Produk" value="<?= $HARGA ?>">
-                        <input type="text" name="stok800" placeholder="Stok Produk" value="<?= $STOK ?>">
-                        <input type="textarea" name="deskripsi800" placeholder="Deskripsi Produk" value="<?= $DESKRIPSI ?>">
+                        <input type="text" name="nama" id="nama800" placeholder="Nama Produk" value="<?= /*$NAMA*/'' ?>">
+                        <input type="text" name="harga800" id="harga800" placeholder="Harga Produk" value="<?= /*$HARGA*/'' ?>">
+                        <input type="text" name="stok800" id="stok800" placeholder="Stok Produk" value="<?= /*$STOK*/'' ?>">
+                        <input type="textarea" name="deskripsi800" id="deskripsi800" placeholder="Deskripsi Produk" value="<?= /*$DESKRIPSI*/'' ?>">
                     </div>
                     <div class="flex">
                         <select name="kategori800" id="kategori">
@@ -45,15 +46,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             <option value="Seduhan">Seduhan</option>
                         </select>
                         <button type="submit">Kirim</button>
+                        <button type="button"  id="add800">+Class</button>
+                        <button type="button" id="hapus800">Hapus</button>
                     </div>
                 </div>
             </div>
         </form>
-        <?php if ($_SERVER["REQUEST_METHOD"] == "POST") { ?>
+
+<div id="output800" class=""></div>
+
+<?php /* if ($_SERVER["REQUEST_METHOD"] == "POST") { ?>
             <p>Hasil pencarian : <?= $SEARCH ?> | Kode : <?= $KODE ?></p>
             <p>Nama : <?= $NAMA ?> | Harga : <?= $HARGA ?> | Stok : <?= $STOK ?></p>
             <p>Kategori : <?= $KATEGORI ?> | Deskripsi : <?= $DESKRIPSI ?></p>
-        <?php } ?>
+        <?php } */ ?>
 <div class="container-sm uts color-1">
     <h1 class="d-flex">PRODUK DARI KAVORA</h1>
     <div class="row">
